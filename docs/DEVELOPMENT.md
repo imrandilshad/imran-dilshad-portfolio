@@ -30,7 +30,7 @@ Open http://localhost:3000.
 
 ## Accessibility checklist
 
-- One `h1`, sections use `h2`, nested headings stay in order
+- One `h1` per route, sections use `h2`, nested headings stay in order
 - Decorative icons and visuals are `aria-hidden="true"`
 - Icon-only buttons and links have an `aria-label`
 - Focus rings stay visible (global `:focus-visible` style)
@@ -44,3 +44,5 @@ This project uses Next.js 16.4 with Cache Components and partial prefetching. Re
 
 - `new Date()`, `Math.random()`, and similar calls in Server Components must run inside `"use cache"` or after `await io()`.
 - `data-scroll-behavior="smooth"` on `<html>` keeps route transitions instant while in-page anchors scroll smoothly.
+- `dynamicParams` isn't available with Cache Components. Dynamic routes list their params in `generateStaticParams` and call `notFound()` for anything else.
+- A page-level `openGraph` replaces the inherited one (including the file-based OG image). Use `createPageMetadata()` for new pages.

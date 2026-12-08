@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 export function Logo() {
   return (
     <Link
-      href="/#top"
+      href="/"
       className="group flex items-center gap-3 rounded-lg"
       aria-label={`${profile.name} — home`}
     >

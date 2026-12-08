@@ -60,7 +60,7 @@ export const profile: Profile = {
   ],
   spokenLanguages: ["English", "Urdu"],
   photo: {
-    src: "/images/imran-dilshad.jpg",
+    src: "/images/imran-dilshad-professional.jpg",
     alt: "Portrait of Imran Dilshad, Senior Software Engineer",
   },
 };

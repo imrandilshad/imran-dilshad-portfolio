@@ -12,25 +12,28 @@ Everything starts from `src/config/site.ts`:
 
 ## What's implemented
 
-| Feature                               | Where                                                                                                   |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Title, description, keywords, authors | `metadata` in `src/app/layout.tsx`                                                                      |
-| Canonical URL                         | `alternates.canonical: "/"` resolved against `metadataBase`                                             |
-| Open Graph (`profile`)                | `metadata.openGraph` + generated `src/app/opengraph-image.tsx` (1200×630)                               |
-| Twitter card                          | `summary_large_image`; image falls back to the OG image                                                 |
-| Robots directives                     | `metadata.robots` (index/follow, large image previews)                                                  |
-| `robots.txt`                          | `src/app/robots.ts`                                                                                     |
-| `sitemap.xml`                         | `src/app/sitemap.ts`                                                                                    |
-| Structured data                       | `src/lib/structured-data.ts` → `Person`, `WebSite`, `ProfilePage` JSON-LD, injected by `StructuredData` |
-| Favicons                              | `src/app/icon.tsx`, `src/app/apple-icon.tsx`                                                            |
-| Theme color                           | `viewport.themeColor` for light and dark                                                                |
-| 404                                   | `src/app/not-found.tsx` with `noindex`                                                                  |
+| Feature                               | Where                                                                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Title, description, keywords, authors | `metadata` in `src/app/layout.tsx`                                                                                         |
+| Canonical URL                         | Home: `alternates.canonical: "/"`; every other route sets its own via `createPageMetadata()` in `src/lib/metadata.ts`      |
+| Per-route titles & descriptions       | `createPageMetadata()` (static pages) and `generateMetadata` (`/projects/[slug]`), using the `%s · Imran Dilshad` template |
+| Open Graph (`profile`)                | `metadata.openGraph` + generated `src/app/opengraph-image.tsx` (1200×630)                                                  |
+| Twitter card                          | `summary_large_image`; image falls back to the OG image                                                                    |
+| Robots directives                     | `metadata.robots` (index/follow, large image previews)                                                                     |
+| `robots.txt`                          | `src/app/robots.ts`                                                                                                        |
+| `sitemap.xml`                         | `src/app/sitemap.ts`                                                                                                       |
+| Structured data                       | `src/lib/structured-data.ts` → `Person`, `WebSite`, `ProfilePage` JSON-LD, injected by `StructuredData`                    |
+| Favicons                              | `src/app/icon.tsx`, `src/app/apple-icon.tsx`                                                                               |
+| Theme color                           | `viewport.themeColor` for light and dark                                                                                   |
+| 404                                   | `src/app/not-found.tsx` with `noindex`                                                                                     |
 
 JSON-LD is serialised with `<` escaped to prevent script injection.
 
 ## On-page SEO
 
-- One `h1` combining name, role, and value proposition. Each section has an `h2` labelled with `aria-labelledby`.
+- One `h1` per route: the Hero on `/`, `PageHeader` everywhere else. Each section has an `h2` labelled with `aria-labelledby`.
+- Inner pages render visible breadcrumbs plus `BreadcrumbList` JSON-LD (`buildBreadcrumbJsonLd`).
+- A page-level `openGraph` object replaces the inherited one, including the file-based OG image, so `createPageMetadata()` sets `images` explicitly.
 - Semantic landmarks: `header`/`nav`, `main`, `section`, `article`, `footer`.
 - Descriptive `alt` text on the profile photo. Decorative visuals are `aria-hidden`.
 - Fonts load through `next/font` (self-hosted, no layout shift). The photo uses `next/image` with `sizes`.

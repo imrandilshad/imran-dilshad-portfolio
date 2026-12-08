@@ -8,7 +8,7 @@ All content is in typed files. Change the data and the UI updates automatically.
 | Employment history                                              | `src/data/experience.ts` |
 | Featured projects and "More engineering work"                   | `src/data/projects.ts`   |
 | Skills                                                          | `src/data/skills.ts`     |
-| Services                                                        | `src/data/services.ts`   |
+| Services and the "How I work" process steps                     | `src/data/services.ts`   |
 | Education and certifications                                    | `src/data/education.ts`  |
 | Site URL, SEO title/description, nav, social links, resume path | `src/config/site.ts`     |
 
@@ -20,7 +20,7 @@ Replace `public/resume/imran-dilshad-senior-software-engineer-resume.pdf`. If yo
 
 ### Change the profile photo
 
-Replace `public/images/imran-dilshad.jpg` with a square image (360×360 or larger). Update `profile.photo` if the path changes.
+Add a square image (360×360 or larger) to `public/images/` under a **new file name** and point `profile.photo.src` at it. Reusing the old name can keep showing the previous photo, because browsers and the Next.js image optimizer cache by URL.
 
 ### Add a job
 
@@ -30,7 +30,7 @@ Add an entry at the **top** of `experiences`. Set `current: true` on the active 
 
 Add an object to `featuredProjects`:
 
-- `slug` must be unique and URL-safe (it's used for the heading id)
+- `slug` must be unique and URL-safe. It becomes the case-study URL (`/projects/<slug>`), is prerendered automatically, and is added to `sitemap.xml`
 - `flow` takes 3–6 short steps describing the high-level architecture
 - `confidential: true` shows the confidentiality note
 - Add `links` only for **public** repositories or live demos

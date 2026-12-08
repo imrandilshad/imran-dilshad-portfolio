@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { navItems } from "@/config/site";
@@ -26,9 +27,9 @@ export function Footer() {
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="text-muted transition hover:text-accent">
+                <Link href={item.href} className="text-muted transition hover:text-accent">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

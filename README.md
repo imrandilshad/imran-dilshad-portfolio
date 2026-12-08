@@ -1,17 +1,17 @@
 # Imran Dilshad — Portfolio
 
 Personal portfolio of **Imran Dilshad**, Senior Software Engineer (React · Next.js · TypeScript · Node.js).
-It's a single-page site built with the Next.js App Router. All content lives in typed data files, so you can update the portfolio without touching UI components.
+It's a multi-page site built with the Next.js App Router. All content lives in typed data files, so you can update the portfolio without touching UI components.
 
 ## Features
 
 - Dark-first design with a light theme, saved per visitor and applied before first paint (no flash)
-- Sections: Hero, About, Skills, Experience, Featured Projects, Services, Education, and Contact
+- Routes: Home (overview with previews), `/about`, `/experience`, `/projects`, `/projects/[slug]` case studies, `/skills`, `/services`, and `/contact`
 - Project case studies with a high-level "solution flow" diagram in place of screenshots of confidential work
 - Scroll-reveal animations, count-up stats, a reading-progress bar, and a technology marquee, all respecting reduced-motion preferences
 - Skeleton loading for route transitions and the profile photo
-- SEO: Metadata API, Open Graph and Twitter cards, a generated OG image, canonical URL, `sitemap.xml`, `robots.txt`, and JSON-LD (`Person`, `WebSite`, `ProfilePage`)
-- Accessibility: semantic landmarks, one `h1`, logical heading order, skip link, visible focus rings, 44px touch targets, and a keyboard-friendly mobile menu
+- SEO: per-route metadata and canonical URLs, Open Graph and Twitter cards, a generated OG image, `sitemap.xml`, `robots.txt`, and JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`)
+- Accessibility: semantic landmarks, one `h1` per page, logical heading order, breadcrumbs, skip link, visible focus rings, 44px touch targets, and a keyboard-friendly mobile menu
 - Performance: statically prerendered, Server Components by default, `next/font`, `next/image`, and small client islands only where interactivity is needed
 
 ## Tech stack
@@ -54,17 +54,16 @@ npm run dev                  # http://localhost:3000
 
 ```
 src/
-├── app/            # Routes, layout, metadata files (sitemap, robots, OG image, icons)
+├── app/            # Routes (home, about, experience, projects/[slug], skills, services, contact), layout, metadata files
 ├── components/
 │   ├── animations/ # MotionProvider, Reveal, CountUp (motion)
 │   ├── layout/     # Footer, StructuredData (JSON-LD)
 │   ├── navigation/ # Navbar, ThemeToggle
-│   ├── sections/   # One component per page section (+ ProjectCard, ArchitectureFlow, HeroCodeWindow)
-│   └── ui/         # Small reusable primitives (Section, ButtonLink, Tag, SocialLinks, Logo, BrandIcons)
+│   ├── sections/   # Page sections (+ ProjectPreviewCard, ProjectCaseStudy, CtaBanner, WorkProcess, ArchitectureFlow)
+│   └── ui/         # Small reusable primitives (Section, PageHeader, StatGrid, ButtonLink, Tag, SocialLinks, Logo)
 ├── config/site.ts  # Site URL, SEO defaults, navigation, social links, resume path
 ├── data/           # Portfolio content: profile, experience, projects, skills, services, education
-├── hooks/          # useActiveSection
-├── lib/            # cn/cssVars helpers, JSON-LD builder
+├── lib/            # cn/cssVars helpers, page metadata helper, JSON-LD builders
 └── types/          # Shared content interfaces
 public/
 ├── images/         # Profile photo

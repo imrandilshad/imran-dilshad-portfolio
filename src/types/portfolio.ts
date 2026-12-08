@@ -11,7 +11,12 @@ export interface SocialLink {
 
 export interface NavItem {
   label: string;
-  href: `#${string}`;
+  href: `/${string}`;
+}
+
+export interface Breadcrumb {
+  label: string;
+  href: `/${string}`;
 }
 
 export interface Stat {
@@ -97,6 +102,12 @@ export interface AdditionalWork {
 }
 
 export interface Service {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+export interface ProcessStep {
   title: string;
   description: string;
   icon: LucideIcon;

@@ -12,7 +12,14 @@ const facts = [
   { icon: Languages, label: "Languages", value: profile.spokenLanguages.join(", ") },
 ];
 
-export function About() {
+interface AboutProps {
+  /** Home-page preview: intro paragraph and strengths, linking to /about. */
+  compact?: boolean;
+}
+
+export function About({ compact = false }: AboutProps) {
+  const paragraphs = compact ? profile.about.slice(0, 1) : profile.about;
+
   return (
     <Section
       id="about"
@@ -22,6 +29,7 @@ export function About() {
           Engineering is more than <span className="text-gradient">writing code.</span>
         </>
       }
+      action={compact ? { label: "More about me", href: "/about" } : undefined}
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16">
         <Reveal as="aside" className="mx-auto w-full max-w-sm lg:mx-0">
@@ -51,7 +59,7 @@ export function About() {
 
         <div>
           <Reveal className="space-y-5 text-base leading-relaxed text-pretty text-muted sm:text-lg">
-            {profile.about.map((paragraph, index) => (
+            {paragraphs.map((paragraph, index) => (
               <p key={paragraph} className={index === 0 ? "text-fg" : undefined}>
                 {paragraph}
               </p>
@@ -83,30 +91,32 @@ export function About() {
         </div>
       </div>
 
-      <div className="mt-16">
-        <Reveal as="h3" className="mb-6 text-xl font-semibold tracking-tight text-fg">
-          Engineering philosophy
-        </Reveal>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.principles.map(({ title, description, icon: Icon }, index) => (
-            <Reveal
-              as="li"
-              key={title}
-              delay={index * 0.08}
-              className="group relative overflow-hidden rounded-2xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_50px_-24px_var(--glow)]"
-            >
-              <span className="absolute top-5 right-5 font-mono text-4xl font-semibold text-line transition-colors group-hover:text-accent/20">
-                0{index + 1}
-              </span>
-              <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h4 className="mt-5 font-semibold text-fg">{title}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+      {!compact && (
+        <div className="mt-16">
+          <Reveal as="h3" className="mb-6 text-xl font-semibold tracking-tight text-fg">
+            Engineering philosophy
+          </Reveal>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {profile.principles.map(({ title, description, icon: Icon }, index) => (
+              <Reveal
+                as="li"
+                key={title}
+                delay={index * 0.08}
+                className="group relative overflow-hidden rounded-2xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_50px_-24px_var(--glow)]"
+              >
+                <span className="absolute top-5 right-5 font-mono text-4xl font-semibold text-line transition-colors group-hover:text-accent/20">
+                  0{index + 1}
+                </span>
+                <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h4 className="mt-5 font-semibold text-fg">{title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   );
 }

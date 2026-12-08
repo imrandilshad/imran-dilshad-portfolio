@@ -1,20 +1,20 @@
 "use client";
 
 import { Download, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { navItems, siteConfig } from "@/config/site";
-import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 import { ScrollProgress } from "./ScrollProgress";
 import { ThemeToggle } from "./ThemeToggle";
 
-const sectionIds = navItems.map((item) => item.href.slice(1));
-
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const activeId = useActiveSection(sectionIds);
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12);
@@ -50,19 +50,19 @@ export function Navbar() {
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
-            const isActive = activeId === item.href.slice(1);
+            const active = isActive(item.href);
             return (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-full px-3.5 py-2 text-sm transition",
-                    isActive ? "bg-accent-soft text-accent" : "text-muted hover:text-fg",
+                    active ? "bg-accent-soft text-accent" : "text-muted hover:text-fg",
                   )}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -103,18 +103,17 @@ export function Navbar() {
         <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8">
           {navItems.map((item) => (
             <li key={item.href}>
-              <a
+              <Link
                 href={item.href}
                 onClick={() => setIsOpen(false)}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "flex min-h-12 items-center rounded-xl px-4 text-base transition",
-                  activeId === item.href.slice(1)
-                    ? "bg-accent-soft text-accent"
-                    : "text-fg hover:bg-surface-2",
+                  isActive(item.href) ? "bg-accent-soft text-accent" : "text-fg hover:bg-surface-2",
                 )}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li className="pt-2 sm:hidden">

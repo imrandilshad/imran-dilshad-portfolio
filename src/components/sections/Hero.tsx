@@ -1,8 +1,8 @@
 import { ArrowRight, Download, MapPin } from "lucide-react";
-import { CountUp } from "@/components/animations/CountUp";
-import { Reveal } from "@/components/animations/Reveal";
+import { Typewriter } from "@/components/animations/Typewriter";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { StatGrid } from "@/components/ui/StatGrid";
 import { siteConfig } from "@/config/site";
 import { profile } from "@/data/profile";
 import { cssVars } from "@/lib/utils";
@@ -42,7 +42,10 @@ export function Hero() {
 
           <h1 id="hero-title" className="mt-6">
             <span className="block font-mono text-sm font-medium tracking-wide text-accent sm:text-base">
-              {profile.name} · {profile.role}
+              <span className="sr-only">
+                {profile.name} · {profile.role}
+              </span>
+              <Typewriter segments={[{ text: `${profile.name} · ${profile.role}` }]} />
             </span>
             <span className="mt-4 block text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-fg sm:text-5xl lg:text-[3.6rem]">
               {profile.headline.lead}{" "}
@@ -61,7 +64,7 @@ export function Hero() {
             className="animate-fade-up mt-9 flex flex-wrap items-center gap-3"
             style={cssVars({ "--delay": "200ms" })}
           >
-            <ButtonLink href="#projects" className="group">
+            <ButtonLink href="/projects" className="group">
               View Projects
               <ArrowRight
                 className="size-4 transition-transform group-hover:translate-x-0.5"
@@ -90,20 +93,7 @@ export function Hero() {
       </div>
 
       <div className="mx-auto mt-16 w-full max-w-6xl px-5 sm:px-8 lg:mt-24">
-        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface/60 backdrop-blur lg:grid-cols-4">
-          {profile.stats.map((stat, index) => (
-            <Reveal
-              key={stat.label}
-              delay={index * 0.08}
-              className="group relative flex flex-col border-line p-6 transition-colors hover:bg-accent-soft/40 sm:p-8 lg:[&:not(:last-child)]:border-r max-lg:[&:nth-child(-n+2)]:border-b max-lg:[&:nth-child(odd)]:border-r"
-            >
-              <dt className="text-sm text-muted">{stat.label}</dt>
-              <dd className="order-first mb-2 text-gradient font-mono text-4xl font-semibold tracking-tight sm:text-5xl">
-                <CountUp value={stat.value} />
-              </dd>
-            </Reveal>
-          ))}
-        </dl>
+        <StatGrid stats={profile.stats} />
       </div>
 
       <TechMarquee />

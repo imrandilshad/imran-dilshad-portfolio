@@ -1,6 +1,5 @@
-import { About } from "@/components/sections/About";
+﻿import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
-import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
@@ -11,12 +10,11 @@ export default function HomePage() {
   return (
     <main id="main">
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Services />
-      <Education />
+      <About compact />
+      <Projects compact />
+      <Experience compact />
+      <Skills compact />
+      <Services compact />
       <Contact />
     </main>
   );

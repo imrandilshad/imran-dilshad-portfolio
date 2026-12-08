@@ -3,6 +3,7 @@ import { education } from "@/data/education";
 import { experiences } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { skillCategories } from "@/data/skills";
+import type { Breadcrumb } from "@/types/portfolio";
 
 export function buildPersonJsonLd() {
   const currentRole = experiences.find((item) => item.current);
@@ -63,4 +64,17 @@ export function buildPersonJsonLd() {
 /** Serialises JSON-LD safely for inline <script> injection. */
 export function serializeJsonLd(data: object): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function buildBreadcrumbJsonLd(items: Breadcrumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      item: `${siteConfig.url}${item.href === "/" ? "" : item.href}`,
+    })),
+  };
 }

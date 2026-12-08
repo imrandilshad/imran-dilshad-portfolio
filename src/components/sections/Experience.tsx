@@ -4,16 +4,24 @@ import { Section } from "@/components/ui/Section";
 import { Tag } from "@/components/ui/Tag";
 import { experiences } from "@/data/experience";
 
-export function Experience() {
+interface ExperienceProps {
+  /** Home-page preview: latest roles only, with fewer highlights. */
+  compact?: boolean;
+}
+
+export function Experience({ compact = false }: ExperienceProps) {
+  const jobs = compact ? experiences.slice(0, 2) : experiences;
+
   return (
     <Section
       id="experience"
       eyebrow="Professional experience"
       title="Seven years of building for real users."
       description="From landing pages and dashboards to enterprise retail platforms used by head-office and store teams."
+      action={compact ? { label: "Full career history", href: "/experience" } : undefined}
     >
       <ol className="relative space-y-6 pl-6 before:absolute before:top-2 before:bottom-2 before:left-0 before:w-px before:bg-[linear-gradient(180deg,var(--accent),var(--accent-2)_60%,transparent)] sm:ml-3 sm:pl-10">
-        {experiences.map((job) => (
+        {jobs.map((job) => (
           <Reveal as="li" key={`${job.company}-${job.start}`} className="relative">
             <span
               aria-hidden="true"
@@ -57,7 +65,7 @@ export function Experience() {
               <p className="mt-5 leading-relaxed text-pretty text-muted">{job.summary}</p>
 
               <ul className="mt-5 space-y-2.5">
-                {job.highlights.map((highlight) => (
+                {(compact ? job.highlights.slice(0, 3) : job.highlights).map((highlight) => (
                   <li key={highlight} className="flex gap-2.5 text-sm leading-relaxed text-fg">
                     <ChevronRight
                       className="mt-0.5 size-4 shrink-0 text-accent"

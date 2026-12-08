@@ -33,16 +33,16 @@ export const siteConfig = {
   resumePath: "/resume/imran-dilshad-senior-software-engineer-resume.pdf",
   themeStorageKey: "theme",
   /** Update when content changes; used by sitemap.xml. */
-  lastUpdated: "2026-11-24",
+  lastUpdated: "2026-12-08",
 } as const;
 
 export const navItems: NavItem[] = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Experience", href: "/experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/skills" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const socialLinks: SocialLink[] = [

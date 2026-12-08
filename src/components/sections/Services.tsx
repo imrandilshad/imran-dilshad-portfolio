@@ -2,13 +2,19 @@ import { Reveal } from "@/components/animations/Reveal";
 import { Section } from "@/components/ui/Section";
 import { services } from "@/data/services";
 
-export function Services() {
+interface ServicesProps {
+  /** Home-page preview: links to /services. */
+  compact?: boolean;
+}
+
+export function Services({ compact = false }: ServicesProps) {
   return (
     <Section
       id="services"
       eyebrow="What I do"
       title="How I can help your team."
       description="I'm most effective where product complexity meets front-end craft — and comfortable owning features across the stack."
+      action={compact ? { label: "Services & process", href: "/services" } : undefined}
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {services.map(({ title, description, icon: Icon }, index) => (
