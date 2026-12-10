@@ -63,11 +63,11 @@ export function ProjectPreviewCard({ project, index }: ProjectPreviewCardProps) 
         )}
       </ul>
 
-      <div className="relative mt-auto flex items-center justify-between gap-4 border-t border-line pt-5 text-sm">
+      <div className="relative mt-auto flex flex-col items-start gap-2 border-t border-line pt-5 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <span className="font-medium text-accent">Read case study</span>
         {project.confidential && (
           <span className="flex items-center gap-1.5 text-xs text-muted">
-            <Lock className="size-3.5" aria-hidden="true" />
+            <Lock className="size-3.5 shrink-0" aria-hidden="true" />
             Confidential client work
           </span>
         )}
