@@ -34,8 +34,8 @@ export const featuredProjects: Project[] = [
     confidential: true,
   },
   {
-    slug: "asda-stockwise-config-portal",
-    title: "ASDA StockWise Config Portal",
+    slug: "asda-stockwise",
+    title: "ASDA StockWise",
     category: "Enterprise configuration portal",
     context: "Enterprise retail · BITLogix",
     summary:

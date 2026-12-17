@@ -11,7 +11,7 @@ export const experiences: Experience[] = [
     summary:
       "Engineer and maintain enterprise retail applications, translating product requirements and design specifications into reusable components, responsive interfaces, and reliable API-connected workflows.",
     highlights: [
-      "Develop and maintain the ASDA StockWise Config Portal — a React 18 and TypeScript application with Redux Toolkit, Ant Design, and OAuth2 PKCE authentication.",
+      "Develop and maintain the ASDA StockWise — a React 18 and TypeScript application with Redux Toolkit, Ant Design, and OAuth2 PKCE authentication.",
       "Deliver API-driven, localized features for AvailabilityInsight, a retail on-shelf availability and alerting platform.",
       "Build conversational query experiences for Decision Insight (Kroger and Sprouts) using streaming SSE responses, Snowflake-backed integrations, result tables, and CSV export.",
       "Develop Store Insight dashboards and Smart Actions — KPI tiles, drill-downs, top drivers, action cards, feedback flows, and reminder/calendar interfaces.",
